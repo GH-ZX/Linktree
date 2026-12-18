@@ -2,6 +2,7 @@ name: Publish
 
 # Every push to main builds the page from site.json and publishes it on GitHub Pages.
 # The template repository itself only builds (to catch mistakes); its copies publish.
+# Until Pages is set to "GitHub Actions" the run builds and says so instead of failing.
 on:
   push:
     branches: [main]
@@ -19,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.pages.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,14 +33,28 @@ jobs:
         run: npm run build
       - name: Check that every QR code scans
         run: npm run check
+      - name: Is GitHub Pages on?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event.repository.is_template }}" = "true" ]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=قالب::هذا المستودع قالب، فيُبنى فقط ولا يُنشر. النسخ المأخوذة منه تُنشر."
+          elif [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null)" = "workflow" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=فعّل GitHub Pages::افتح Settings ← Pages واختر Source: GitHub Actions، ثم شغّل Publish من جديد أو عدّل site.json."
+          fi
       - uses: actions/upload-pages-artifact@v3
-        if: ${{ !github.event.repository.is_template }}
+        if: ${{ steps.pages.outputs.publish == 'true' }}
         with:
           path: _site
 
   deploy:
     needs: build
-    if: ${{ !github.event.repository.is_template }}
+    if: ${{ needs.build.outputs.publish == 'true' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
