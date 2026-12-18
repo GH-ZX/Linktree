@@ -1,0 +1,60 @@
+{
+  "name": "أحمد غاوي",
+  "tagline": "متاجر وبوتات تيليجرام ومواقع تستقبل أموالاً حقيقية",
+  "about": "متاجر إلكترونية، بوتات تيليجرام، صفحات تواصل مع رمز QR، ودفع عبر شام كاش.",
+  "values": ["متاجر", "بوتات", "مواقع"],
+  "status": "أرد على واتساب وتيليجرام",
+
+  "theme": "sun",
+  "colors": { "accent": "", "second": "" },
+  "logo": "brand/photo.jpg",
+  "logoStyle": "photo",
+
+  "whatsapp": {
+    "number": "+963 968 098 330",
+    "title": "راسلني على واتساب",
+    "note": "للطلبات والاستفسارات",
+    "message": "مرحباً، وصلت لك من صفحة التواصل."
+  },
+
+  "links": [
+    { "type": "telegram", "value": "ahmedghx", "title": "تيليجرام", "note": "الأسرع رداً" },
+    { "type": "instagram", "value": "ahmedghx3" },
+    { "type": "store", "value": "https://gh-store.me", "title": "متجري GH Store" },
+    { "type": "website", "value": "https://ghawi.app", "title": "موقعي وأعمالي" },
+    { "type": "phone", "value": "", "title": "اتصال مباشر" },
+    { "type": "facebook", "value": "" },
+    { "type": "tiktok", "value": "" },
+    { "type": "maps", "value": "", "title": "موقعنا على الخريطة" },
+    { "type": "email", "value": "" }
+  ],
+
+  "servicesTitle": "ماذا أقدّم",
+  "services": [
+    { "icon": "cart", "title": "متاجر إلكترونية", "note": "موقع وتطبيق وبوت" },
+    { "icon": "bot", "title": "بوتات تيليجرام", "note": "طلبات ودفع آلي" },
+    { "icon": "qr", "title": "صفحات تواصل", "note": "مع رمز QR للطباعة" },
+    { "icon": "card", "title": "ربط شام كاش", "note": "دفعات تتأكد وحدها" }
+  ],
+
+  "shamcash": {
+    "account": "be1fd32e7f5773b276f94558fc1dbd0c",
+    "receipt": "مرحباً، هذا إشعار التحويل عبر شام كاش"
+  },
+
+  "footer": "GH. · أحمد غاوي",
+  "credit": true,
+  "domain": "",
+
+  "developer": {
+    "name": "م. أحمد غاوي",
+    "tagline": "متاجر وبوتات تيليجرام ومواقع تستقبل أموالاً حقيقية",
+    "photo": "brand/developer.jpg",
+    "whatsapp": "+963 968 098 330",
+    "telegram": "ahmedghx",
+    "instagram": "ahmedghx3",
+    "store": "https://gh-store.me",
+    "website": "https://ghawi.app",
+    "footer": "GH. · أحمد غاوي"
+  }
+}

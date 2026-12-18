@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="440 686 374 424" role="img" aria-label="ShamCash">
+  <defs>
+    <linearGradient id="sc-b" x1="560" y1="700" x2="790" y2="975" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6D7CD0"/>
+      <stop offset="0.55" stop-color="#363F80"/>
+      <stop offset="1" stop-color="#7486E0"/>
+    </linearGradient>
+    <linearGradient id="sc-g" x1="690" y1="1095" x2="460" y2="815" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6FC9A4"/>
+      <stop offset="0.55" stop-color="#36655D"/>
+      <stop offset="1" stop-color="#80D8AE"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sc-b)" stroke="url(#sc-b)" stroke-width="6" stroke-linejoin="round" d="M548 692L806 829V935L718 983L640 938L710 885L548 800Z"/>
+  <path fill="url(#sc-g)" stroke="url(#sc-g)" stroke-width="6" stroke-linejoin="round" d="M705 1102L447 965V859L535 811L613 856L543 909L705 994Z"/>
+</svg>
