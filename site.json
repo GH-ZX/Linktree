@@ -7,8 +7,8 @@
 
   "theme": "sun",
   "colors": { "accent": "", "second": "" },
-  "logo": "brand/photo.jpg",
-  "logoStyle": "photo",
+  "logo": "GH",
+  "logoStyle": "mark",
 
   "whatsapp": {
     "number": "+963 968 098 330",
@@ -49,7 +49,7 @@
   "developer": {
     "name": "م. أحمد غاوي",
     "tagline": "متاجر وبوتات تيليجرام ومواقع تستقبل أموالاً حقيقية",
-    "photo": "brand/developer.jpg",
+    "photo": "GH",
     "whatsapp": "+963 968 098 330",
     "telegram": "ahmedghx",
     "instagram": "ahmedghx3",

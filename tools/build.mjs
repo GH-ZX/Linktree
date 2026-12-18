@@ -91,9 +91,16 @@ const links = makeLinks(S.links);
 
 // ---------- pictures ----------
 
+/** "GH" stands for the GH. mark of م. أحمد غاوي, drawn in this page's colours. */
+function ghPicture() {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" role="img" aria-label="GH."><path d="M92 22H40L22 40V80L40 98H80V62H54" fill="none" stroke="${C.deep}" stroke-width="24"/><path d="M122 10V110M182 10V110M122 60H182" fill="none" stroke="${C.ink}" stroke-width="24"/><path d="M212 86H224L230 92V104L224 110H212L206 104V92Z" fill="${C.secondDeep}"/></svg>`;
+  const buf = Buffer.from(svg);
+  return { gh: true, svg, ext: "svg", buf, uri: `data:image/svg+xml;base64,${buf.toString("base64")}` };
+}
 function readPicture(rel) {
   const p = str(rel);
   if (!p) return null;
+  if (p.toUpperCase() === "GH") return ghPicture();
   const file = path.join(ROOT, p);
   if (!fs.existsSync(file)) { warn(`${p} was not found; using the first letter of the name instead.`); return null; }
   const ext = path.extname(file).slice(1).toLowerCase();
@@ -150,11 +157,13 @@ const root = `:root {
 write("styles.css", fs.readFileSync(T("styles.css"), "utf8").replace("/*ROOT*/", root));
 
 let logoSrc = "";
-if (logo) { logoSrc = `assets/logo.${logo.ext}`; fs.copyFileSync(logo.file, path.join(OUT, logoSrc)); }
+if (logo) { logoSrc = `assets/logo.${logo.ext}`; fs.writeFileSync(path.join(OUT, logoSrc), logo.buf); }
 
 // ---------- images: favicon, touch icon, link preview ----------
 
-const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${C.accent}"/><text x="32" y="45" text-anchor="middle" font-family="Tajawal, system-ui, sans-serif" font-weight="800" font-size="38" fill="${C.mark === C.accent ? C.ink : "#FFFFFF"}">${esc(LETTER)}</text></svg>`;
+const favicon = logo?.gh
+  ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#FFFFFF"/><svg x="7" y="18" width="50" height="25" viewBox="0 0 240 120">${inner(logo.svg)}</svg></svg>`
+  : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${C.accent}"/><text x="32" y="45" text-anchor="middle" font-family="Tajawal, system-ui, sans-serif" font-weight="800" font-size="38" fill="${C.mark === C.accent ? C.ink : "#FFFFFF"}">${esc(LETTER)}</text></svg>`;
 // The browser draws favicon.svg with its own fonts; the PNG versions are drawn here with Tajawal.
 write("assets/favicon.svg", favicon);
 write("assets/favicon.png", png(favicon, 64));
@@ -352,7 +361,7 @@ write("index.html", index);
 if (credit) {
   const D = S.developer;
   const photo = readPicture(D.photo);
-  if (photo) fs.copyFileSync(photo.file, path.join(OUT, `assets/developer.${photo.ext}`));
+  if (photo) fs.writeFileSync(path.join(OUT, `assets/developer.${photo.ext}`), photo.buf);
   const devLinks = makeLinks([
     { type: "telegram", value: str(D.telegram), note: "" },
     { type: "instagram", value: str(D.instagram) },
@@ -371,7 +380,7 @@ if (credit) {
     </a>
 
     <header class="hero">
-      ${beacon({ img: photo ? `assets/developer.${photo.ext}` : "", alt: `صورة ${str(D.name)}`, photo: Boolean(photo), base: "../" })}
+      ${beacon({ img: photo ? `assets/developer.${photo.ext}` : "", alt: photo && photo.ext === "svg" ? `شعار ${str(D.name)}` : `صورة ${str(D.name)}`, photo: Boolean(photo) && photo.ext !== "svg", base: "../" })}
       <p ${R("kicker")}>مبرمج هذه الصفحة</p>
       <h1 ${R("name")}><span class="name__mark">${esc(str(D.name))}</span></h1>
       ${str(D.tagline) ? `<p ${R("lede")}>${esc(str(D.tagline))}</p>` : ""}
